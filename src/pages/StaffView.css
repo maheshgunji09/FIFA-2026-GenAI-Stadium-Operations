@@ -1,0 +1,83 @@
+/* StaffView — Staff Command Dashboard Layout */
+
+.staff-view {
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  max-width: var(--content-max);
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* KPI row */
+.staff-view__kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+}
+
+@media (max-width: 900px) {
+  .staff-view__kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Section header */
+.staff-view__section-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-top: var(--space-sm);
+  scroll-margin-top: calc(var(--header-height) + var(--space-lg));
+}
+
+.staff-view__section-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+}
+
+.staff-view__section-title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.staff-view__section-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border-subtle), transparent);
+}
+
+/* Two-column rows */
+.staff-view__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+}
+
+@media (max-width: 1024px) {
+  .staff-view__row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Crowd row: chart gets slightly more space */
+.staff-view__row--crowd {
+  grid-template-columns: 1.2fr 0.8fr;
+}
+
+@media (max-width: 1024px) {
+  .staff-view__row--crowd {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Full width */
+.staff-view__full {
+  width: 100%;
+}

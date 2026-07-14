@@ -1,0 +1,116 @@
+.metric-card {
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.metric-card--compact {
+  padding: var(--space-md);
+  gap: var(--space-sm);
+}
+
+.metric-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.metric-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.metric-card--compact .metric-icon {
+  width: 32px;
+  height: 32px;
+}
+
+.metric-icon--primary {
+  background: var(--accent-primary-dim);
+  color: var(--accent-primary);
+}
+
+.metric-icon--success {
+  background: var(--accent-success-dim);
+  color: var(--accent-success);
+}
+
+.metric-icon--warning {
+  background: var(--accent-warning-dim);
+  color: var(--accent-warning);
+}
+
+.metric-icon--danger {
+  background: var(--accent-danger-dim);
+  color: var(--accent-danger);
+}
+
+.metric-icon--info {
+  background: var(--accent-info-dim);
+  color: var(--accent-info);
+}
+
+.metric-icon--secondary {
+  background: var(--accent-secondary-dim);
+  color: var(--accent-secondary);
+}
+
+.metric-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.metric-value {
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.metric-card--compact .metric-value {
+  font-size: var(--text-xl);
+}
+
+.metric-suffix {
+  font-size: var(--text-lg);
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin-left: 4px;
+}
+
+.metric-label {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.metric-trend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.trend--up {
+  background: var(--accent-danger-dim);
+  color: var(--accent-danger);
+}
+
+.trend--down {
+  background: var(--accent-success-dim);
+  color: var(--accent-success);
+}
+
+.trend--stable {
+  background: rgba(100, 116, 139, 0.15);
+  color: var(--text-muted);
+}

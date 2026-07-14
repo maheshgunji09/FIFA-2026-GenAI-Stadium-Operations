@@ -1,0 +1,295 @@
+/* IncidentFeed — Real-time Incident List */
+
+.incident-feed {
+  background: var(--bg-card);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  animation: fadeIn 0.5s ease-out forwards;
+  animation-delay: 0.15s;
+  opacity: 0;
+}
+
+.incident-feed__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-lg);
+}
+
+.incident-feed__title-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.incident-feed__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-danger-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-danger);
+}
+
+.incident-feed__title {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.incident-feed__count {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+}
+
+/* Scrollable list */
+.incident-feed__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  max-height: 520px;
+  overflow-y: auto;
+  padding-right: var(--space-xs);
+}
+
+/* Incident card */
+.incident-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: all var(--transition-base);
+  animation: slideInCard 0.4s ease-out forwards;
+  cursor: pointer;
+}
+
+@keyframes slideInCard {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.incident-card:nth-child(1) { animation-delay: 0s; }
+.incident-card:nth-child(2) { animation-delay: 0.06s; }
+.incident-card:nth-child(3) { animation-delay: 0.12s; }
+.incident-card:nth-child(4) { animation-delay: 0.18s; }
+.incident-card:nth-child(5) { animation-delay: 0.24s; }
+
+.incident-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--border-subtle);
+}
+
+.incident-card--critical {
+  border-left: 3px solid var(--accent-danger);
+}
+
+.incident-card--warning {
+  border-left: 3px solid var(--accent-warning);
+}
+
+.incident-card--info {
+  border-left: 3px solid var(--accent-primary);
+}
+
+/* Card summary (always visible) */
+.incident-card__summary {
+  padding: var(--space-md);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.incident-card__left {
+  flex: 1;
+  min-width: 0;
+}
+
+.incident-card__top-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+
+.incident-card__time {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.incident-card__title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.incident-card__location {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.incident-card__chevron {
+  color: var(--text-muted);
+  transition: transform var(--transition-base);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.incident-card__chevron--open {
+  transform: rotate(180deg);
+}
+
+/* Expanded details */
+.incident-card__details {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+              padding 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.incident-card__details--open {
+  max-height: 400px;
+}
+
+.incident-card__details-inner {
+  padding: 0 var(--space-md) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.incident-card__divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.incident-card__section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.incident-card__section-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.incident-card__section-text {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.incident-card__section-text--ai {
+  color: var(--accent-primary);
+  background: var(--accent-primary-dim);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  border-left: 2px solid var(--accent-primary);
+}
+
+/* Meta row */
+.incident-card__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.incident-card__meta-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+/* Action buttons */
+.incident-card__actions {
+  display: flex;
+  gap: var(--space-sm);
+  padding-top: var(--space-sm);
+}
+
+.incident-card__dispatch-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  background: var(--gradient-primary);
+  color: white;
+  transition: all var(--transition-base);
+  border: none;
+  cursor: pointer;
+}
+
+.incident-card__dispatch-btn:hover {
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-1px);
+}
+
+.incident-card__dispatch-btn:active {
+  transform: translateY(0);
+}
+
+.incident-card__dispatch-btn--dispatched {
+  background: var(--accent-success);
+  cursor: default;
+  pointer-events: none;
+}
+
+.incident-card__dispatch-btn--dispatched:hover {
+  box-shadow: none;
+  transform: none;
+}
+
+/* Status badges */
+.status-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.status-badge--pending {
+  background: var(--accent-warning-dim);
+  color: var(--accent-warning);
+}
+
+.status-badge--in-progress {
+  background: var(--accent-primary-dim);
+  color: var(--accent-primary);
+}
+
+.status-badge--auto-resolved {
+  background: var(--accent-success-dim);
+  color: var(--accent-success);
+}

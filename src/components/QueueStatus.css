@@ -1,0 +1,171 @@
+/* ============================================
+   QueueStatus — Gate Queue Cards
+   ============================================ */
+
+.queue-status {
+  background: var(--bg-card);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  animation: fadeIn 0.6s ease-out forwards;
+  animation-delay: 0.2s;
+  opacity: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+.queue-status-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+}
+
+.queue-status-title {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.queue-status-subtitle {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.queue-cards {
+  display: flex;
+  gap: var(--space-sm);
+  overflow-x: auto;
+  padding-bottom: var(--space-xs);
+  scroll-snap-type: x mandatory;
+}
+
+.queue-card {
+  flex: 0 0 130px;
+  padding: var(--space-md) var(--space-sm);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  text-align: center;
+  position: relative;
+  transition: all var(--transition-base);
+  scroll-snap-align: start;
+  overflow: hidden;
+}
+
+.queue-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.queue-card.low::before { background: var(--accent-success); }
+.queue-card.medium::before { background: var(--accent-warning); }
+.queue-card.high::before { background: var(--accent-danger); }
+.queue-card.closed::before { background: var(--text-muted); }
+
+.queue-card:hover {
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.queue-card.low:hover { border-color: rgba(16, 185, 129, 0.3); }
+.queue-card.medium:hover { border-color: rgba(245, 158, 11, 0.3); }
+.queue-card.high:hover { border-color: rgba(239, 68, 68, 0.3); }
+
+.queue-card-label {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.queue-card-time {
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  font-family: var(--font-mono);
+  line-height: 1;
+  margin-bottom: 2px;
+  animation: countUp 0.6s ease-out forwards;
+}
+
+.queue-card.low .queue-card-time { color: var(--accent-success); }
+.queue-card.medium .queue-card-time { color: var(--accent-warning); }
+.queue-card.high .queue-card-time { color: var(--accent-danger); }
+.queue-card.closed .queue-card-time { color: var(--text-muted); }
+
+.queue-card-unit {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.queue-card-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.queue-card.low .queue-card-status,
+.queue-card.medium .queue-card-status {
+  color: var(--accent-success);
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.queue-card.high .queue-card-status {
+  color: var(--accent-warning);
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.queue-card.closed .queue-card-status {
+  color: var(--accent-danger);
+  background: rgba(239, 68, 68, 0.12);
+}
+
+.queue-card-trend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 4px;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.trend-up { color: var(--accent-danger); }
+.trend-down { color: var(--accent-success); }
+.trend-stable { color: var(--text-muted); }
+
+/* Best gate badge */
+.best-gate-badge {
+  position: absolute;
+  top: 8px;
+  right: 6px;
+  padding: 2px 6px;
+  font-size: 9px;
+  font-weight: 700;
+  color: #000;
+  background: linear-gradient(135deg, #10b981, #06b6d4);
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+  animation: pulse 2s ease-in-out infinite;
+}
