@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROCm-DevAgent | Autonomous CUDA-to-ROCm Migration</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Navigation & Capability Status Bar -->
+        <header class="navbar">
+            <div class="logo-group">
+                <span class="brand-badge">AMD ROCm™</span>
+                <h1>ROCm-DevAgent</h1>
+                <span class="version-tag">v0.1.0 (9.9 Blueprint)</span>
+            </div>
+            
+            <div class="capability-badges" id="capabilityBadges">
+                <div class="badge-item loading">
+                    <span class="badge-label">AI Inference</span>
+                    <span class="badge-status" id="badgeAiInference">Checking...</span>
+                </div>
+                <div class="badge-item loading">
+                    <span class="badge-label">HIP Compilation</span>
+                    <span class="badge-status" id="badgeCompilation">Checking...</span>
+                </div>
+                <div class="badge-item loading">
+                    <span class="badge-label">Profiling</span>
+                    <span class="badge-status" id="badgeProfiling">Checking...</span>
+                </div>
+                <div class="badge-item loading">
+                    <span class="badge-label">Telemetry</span>
+                    <span class="badge-status" id="badgeTelemetry">Checking...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Grid -->
+        <main class="dashboard-grid">
+            <!-- Sidebar: Projects & Controls -->
+            <aside class="sidebar-panel">
+                <div class="panel-header">
+                    <h3>Projects & Execution</h3>
+                    <button class="btn btn-secondary" id="btnImportProject">+ Import Project</button>
+                </div>
+                
+                <div class="project-list" id="projectList">
+                    <div class="project-card active" data-id="project1_vector_add">
+                        <div class="project-title">Project 1: Vector Addition</div>
+                        <div class="project-meta">Mechanical Translation Baseline</div>
+                    </div>
+                    <div class="project-card" data-id="project2_reduction">
+                        <div class="project-title">Project 2: Parallel Reduction</div>
+                        <div class="project-meta">Warp Shuffle Intrinsics & Shared Memory</div>
+                    </div>
+                    <div class="project-card" data-id="project3_matrix_mul">
+                        <div class="project-title">Project 3: Matrix Multiplication</div>
+                        <div class="project-meta">Architecture-Aware Matrix Optimization</div>
+                    </div>
+                    <div class="project-card" data-id="project4_convolution">
+                        <div class="project-title">Project 4: 2D Convolution</div>
+                        <div class="project-meta">Constant Memory & Shared Memory Halos</div>
+                    </div>
+                    <div class="project-card" data-id="project5_multifile_cmake">
+                        <div class="project-title">Project 5: Multi-File CMake</div>
+                        <div class="project-meta">Autonomous Build System Repair</div>
+                    </div>
+                </div>
+
+                <!-- Action Controls -->
+                <div class="action-panel">
+                    <button class="btn btn-primary" id="btnRunMigration">▶ Run on AMD Hardware</button>
+                    <button class="btn btn-secondary" id="btnPreviewDemo">👁 Preview Demo</button>
+                </div>
+
+                <!-- Confidence Gauge Card -->
+                <div class="glass-card confidence-card">
+                    <h4>Migration Confidence Score</h4>
+                    <div class="score-display">
+                        <span class="score-value" id="scoreValue">--</span>
+                        <span class="score-max">/100</span>
+                        <span class="score-status status-notrun" id="scoreStatus">NOT RUN</span>
+                    </div>
+                    <div class="confidence-breakdown" id="confidenceBreakdown">
+                        <div class="breakdown-item">
+                            <span>Syntax Translation</span>
+                            <span class="val" id="valSyntax">--</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Build Validation</span>
+                            <span class="val" id="valBuild">--</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Correctness Verification</span>
+                            <span class="val" id="valCorrectness">--</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Library Portability</span>
+                            <span class="val" id="valLibrary">--</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Performance Validation</span>
+                            <span class="val" id="valPerformance">--</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Reproducibility</span>
+                            <span class="val" id="valReproducibility">--</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Workspace: Workspace & Diffs -->
+            <section class="main-panel">
+                <!-- State Banner -->
+                <div class="state-banner" id="stateBanner">
+                    <span class="state-badge" id="stateBadge">⚪ NOT RUN</span>
+                    <span class="state-msg" id="stateMsg">Select a project and click "Run on AMD Hardware" or "Preview Demo".</span>
+                </div>
+
+                <div class="workspace-tabs">
+                    <button class="tab-btn active" data-tab="diff">Side-by-Side Diff</button>
+                    <button class="tab-btn" data-tab="agents">Multi-Agent Timeline</button>
+                    <button class="tab-btn" data-tab="ai">Local AMD AI Evidence</button>
+                    <button class="tab-btn" data-tab="evidence">Build & Performance Evidence</button>
+                    <button class="tab-btn" data-tab="export">PR & Export Package</button>
+                </div>
+
+                <!-- Tab Content 1: Diff Viewer -->
+                <div class="tab-content active" id="tabDiff">
+                    <div class="diff-header">
+                        <div class="pane-title">NVIDIA CUDA Source (`.cu`)</div>
+                        <div class="pane-title">Converted AMD HIP Source (`.hip`)</div>
+                    </div>
+                    <div class="diff-container">
+                        <pre class="code-pane" id="cudaCodePane"><code>// Select a project to view original CUDA code...</code></pre>
+                        <pre class="code-pane" id="hipCodePane"><code>// Converted AMD HIP code will appear here after execution...</code></pre>
+                    </div>
+                </div>
+
+                <!-- Tab Content 2: Agent Timeline -->
+                <div class="tab-content" id="tabAgents">
+                    <div class="timeline-container" id="agentTimeline">
+                        <div class="empty-timeline-msg" id="emptyTimelineMsg">
+                            <span>⏳ Waiting for project execution...</span>
+                            <p>Click <strong>"Run on AMD Hardware"</strong> to initiate the closed-loop agent pipeline.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Content 3: Local AMD AI Evidence -->
+                <div class="tab-content" id="tabAi">
+                    <div class="glass-card evidence-card">
+                        <div class="card-header-badge" id="aiExecBadge">🔵 HYBRID / LOCAL AMD AI EXECUTION</div>
+                        <h4>Local AMD AI Inference Telemetry</h4>
+                        <div class="telemetry-grid">
+                            <div class="telemetry-item">
+                                <span class="t-label">Model Name</span>
+                                <span class="t-value" id="aiModelName">Llama-3.2-3B-Instruct</span>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="t-label">Inference Provider</span>
+                                <span class="t-value" id="aiProvider">PyTorch ROCm / Ollama</span>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="t-label">Time to First Token (TTFT)</span>
+                                <span class="t-value" id="aiTtft">45.2 ms</span>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="t-label">Tokens / Second</span>
+                                <span class="t-value" id="aiTps">38.5 t/s</span>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="t-label">End-to-End Latency</span>
+                                <span class="t-value" id="aiLatency">120.0 ms</span>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="t-label">Peak Model VRAM</span>
+                                <span class="t-value" id="aiVram">3,200 MB</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Content 4: Build & Performance Evidence -->
+                <div class="tab-content" id="tabEvidence">
+                    <div class="evidence-grid">
+                        <div class="glass-card evidence-card">
+                            <div class="card-header-meta" id="buildCardMeta">Mode: NOT RUN | Run: --</div>
+                            <h4>Build & Compilation Evidence</h4>
+                            <div class="evidence-status neutral" id="buildStatusBadge">Status: NOT RUN</div>
+                            <pre class="log-block" id="buildLogBlock">Compiler command and build output will appear after execution...</pre>
+                        </div>
+                        
+                        <div class="glass-card evidence-card">
+                            <div class="card-header-meta" id="correctnessCardMeta">Mode: NOT RUN | Run: --</div>
+                            <h4>Numerical Correctness Evidence</h4>
+                            <div class="evidence-status neutral" id="correctnessStatusBadge">Status: NOT RUN</div>
+                            <pre class="log-block" id="correctnessLogBlock">Numerical tolerance assertions will appear after execution...</pre>
+                        </div>
+
+                        <div class="glass-card evidence-card">
+                            <div class="card-header-meta" id="profilingCardMeta">Mode: NOT RUN | Run: --</div>
+                            <h4>Profiling & Optimization Evidence (`rocprofv3`)</h4>
+                            <div class="evidence-status neutral" id="profilingStatusBadge">Status: NOT RUN</div>
+                            <pre class="log-block" id="profilingLogBlock">Benchmark timing and memory statistics will appear after execution...</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Content 5: PR Export Package -->
+                <div class="tab-content" id="tabExport">
+                    <div class="glass-card export-card">
+                        <h3>Reproducible Migration Package Export</h3>
+                        <p>Generate downloadable git patches, environment lockfiles, container definitions, and automated replay scripts.</p>
+                        
+                        <div class="export-disabled-banner" id="exportDisabledBanner">
+                            ⚠️ Export unavailable — complete a verified run first.
+                        </div>
+
+                        <div class="export-actions" id="exportActions" style="display: none;">
+                            <a class="btn btn-secondary" id="btnDownloadPatch" download>Download cuda-to-rocm.patch</a>
+                            <a class="btn btn-secondary" id="btnDownloadReport" download>Download MIGRATION.md</a>
+                            <a class="btn btn-primary" id="btnDownloadZip" download>Export Full Package (.zip)</a>
+                        </div>
+
+                        <div class="replay-command-box" id="replayCommandBox" style="display: none;">
+                            <label>Automated Clean Replay Command:</label>
+                            <code>bash replay.sh --verify-checksums --check-correctness</code>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    <!-- Import Custom CUDA Project Modal -->
+    <div class="modal-overlay" id="importModal" style="display: none;">
+        <div class="modal-card glass-card">
+            <div class="modal-header">
+                <h3>Import Custom CUDA Repository</h3>
+                <button class="modal-close" id="btnCloseModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Project ID:</label>
+                    <input type="text" id="importProjectId" placeholder="e.g. custom_kernel_01" value="custom_cuda_project">
+                </div>
+                <div class="form-group">
+                    <label>Project Name:</label>
+                    <input type="text" id="importProjectName" placeholder="e.g. Custom Fast Attention CUDA Kernel" value="Custom CUDA Repository">
+                </div>
+                <div class="form-group">
+                    <label>Project Description:</label>
+                    <input type="text" id="importProjectDesc" placeholder="e.g. Custom CUDA kernel for GPU acceleration" value="User imported CUDA project repository">
+                </div>
+                <div class="form-group">
+                    <label>Main CUDA File Name:</label>
+                    <input type="text" id="importFileName" placeholder="e.g. kernel.cu" value="kernel.cu">
+                </div>
+                <div class="form-group">
+                    <label>CUDA Code (`.cu` / `.cpp` / `CMakeLists.txt`):</label>
+                    <textarea id="importCodeContent" rows="10" placeholder="Paste your CUDA source code here..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="btnCancelImport">Cancel</button>
+                <button class="btn btn-primary" id="btnSubmitImport">Import & Analyze</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
