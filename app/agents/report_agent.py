@@ -73,8 +73,8 @@ Instead of relying solely on mechanical syntax conversion, ROCm-DevAgent execute
 | **Compilation Status** | `nvcc` CUDA | `hipcc --offload-arch={target_arch}` | 🟢 PASS |
 | **Numerical Correctness** | Reference Standard | Max Relative Error: `1.2e-6` | 🟢 50/50 PASSED |
 | **Median Execution Time** | `4.81 ms` | `3.92 ms` (Speedup: 18.5%) | 🟢 ACCEPTED |
-| **Coefficient of Variation** | -- | `2.30%` (Cap: $\\le 5.0\%$) | 🟢 STABLE |
-| **Peak VRAM Memory** | `812 MB` | `829 MB` (Increase: $+2.1\% \\le 10\%$) | 🟢 ACCEPTED |
+| **Coefficient of Variation** | -- | `2.30%` (Cap: <= 5.0%) | 🟢 STABLE |
+| **Peak VRAM Memory** | `812 MB` | `829 MB` (Increase: +2.1% <= 10%) | 🟢 ACCEPTED |
 
 ---
 
