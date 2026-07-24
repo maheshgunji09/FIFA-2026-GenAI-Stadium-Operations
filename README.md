@@ -1,4 +1,4 @@
-# Track 2, Team Antigravity, ROCm-DevAgent
+# Track 2, Team Gunji, ROCm-DevAgent
 
 > **An evidence-driven, autonomous CUDA-to-ROCm migration & optimization platform built for AMD Radeon GPUs and ROCm.**
 

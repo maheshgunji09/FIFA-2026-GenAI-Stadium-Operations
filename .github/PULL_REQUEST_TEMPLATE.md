@@ -1,4 +1,4 @@
-# Track 2, Team Antigravity, ROCm-DevAgent
+# Track 2, Team Gunji, ROCm-DevAgent
 
 ## 🚀 Application Summary
 **ROCm-DevAgent** is an autonomous, evidence-driven CUDA-to-ROCm migration and optimization platform built for AMD Radeon GPUs and ROCm. 
