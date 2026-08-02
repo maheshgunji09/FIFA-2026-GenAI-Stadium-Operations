@@ -1,4 +1,6 @@
-:root {
+:root,
+html[data-theme="dark"],
+body[data-theme="dark"] {
     --bg-dark: #0f1117;
     --bg-panel: #161922;
     --bg-card: rgba(26, 30, 42, 0.7);
@@ -10,6 +12,24 @@
     --yellow-warn: #FFD600;
     --text-main: #F0F4F8;
     --text-muted: #94A3B8;
+    --font-main: 'Inter', sans-serif;
+    --font-code: 'Fira Code', monospace;
+}
+
+html[data-theme="light"],
+body[data-theme="light"],
+[data-theme="light"] {
+    --bg-dark: #F1F5F9;
+    --bg-panel: #FFFFFF;
+    --bg-card: rgba(255, 255, 255, 0.95);
+    --border-color: rgba(15, 23, 42, 0.12);
+    --amd-red: #ED1C24;
+    --amd-red-glow: rgba(237, 28, 36, 0.15);
+    --cyan-accent: #0284C7;
+    --green-pass: #16A34A;
+    --yellow-warn: #D97706;
+    --text-main: #0F172A;
+    --text-muted: #64748B;
     --font-main: 'Inter', sans-serif;
     --font-code: 'Fira Code', monospace;
 }

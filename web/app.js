@@ -59,7 +59,10 @@ function applyTheme(theme) {
         activeTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
 
-    root.setAttribute('data-theme', activeTheme);
+    document.documentElement.setAttribute('data-theme', activeTheme);
+    if (document.body) {
+        document.body.setAttribute('data-theme', activeTheme);
+    }
 
     if (iconEl) {
         if (theme === 'dark') iconEl.textContent = '🌙';
