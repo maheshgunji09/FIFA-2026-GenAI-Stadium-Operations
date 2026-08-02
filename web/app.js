@@ -2,6 +2,7 @@ let currentCapabilities = null;
 let currentProject = 'project1_vector_add';
 
 document.addEventListener('DOMContentLoaded', () => {
+    initThemeSystem();
     fetchCapabilities();
     fetchProjects();
     setupTabs();
@@ -10,6 +11,67 @@ document.addEventListener('DOMContentLoaded', () => {
     setupModalControls();
     setInitialNotRunState();
 });
+
+function initThemeSystem() {
+    const savedTheme = localStorage.getItem('rocm_theme') || 'system';
+    applyTheme(savedTheme);
+
+    const btnToggle = document.getElementById('btnThemeToggle');
+    const themeMenu = document.getElementById('themeMenu');
+    const options = document.querySelectorAll('.theme-option');
+
+    if (btnToggle && themeMenu) {
+        btnToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            themeMenu.style.display = themeMenu.style.display === 'none' ? 'flex' : 'none';
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!themeMenu.contains(e.target) && e.target !== btnToggle) {
+                themeMenu.style.display = 'none';
+            }
+        });
+    }
+
+    options.forEach(opt => {
+        opt.addEventListener('click', () => {
+            const theme = opt.dataset.theme;
+            localStorage.setItem('rocm_theme', theme);
+            applyTheme(theme);
+            if (themeMenu) themeMenu.style.display = 'none';
+        });
+    });
+
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+        if (localStorage.getItem('rocm_theme') === 'system') {
+            applyTheme('system');
+        }
+    });
+}
+
+function applyTheme(theme) {
+    const root = document.documentElement;
+    const iconEl = document.getElementById('currentThemeIcon');
+    const options = document.querySelectorAll('.theme-option');
+
+    let activeTheme = theme;
+    if (theme === 'system') {
+        activeTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+
+    root.setAttribute('data-theme', activeTheme);
+
+    if (iconEl) {
+        if (theme === 'dark') iconEl.textContent = '🌙';
+        else if (theme === 'light') iconEl.textContent = '☀️';
+        else iconEl.textContent = '💻';
+    }
+
+    options.forEach(opt => {
+        if (opt.dataset.theme === theme) opt.classList.add('active');
+        else opt.classList.remove('active');
+    });
+}
 
 async function fetchProjects() {
     try {
