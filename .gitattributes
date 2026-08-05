@@ -1,7 +1,37 @@
-# Configure GitHub Linguist Language Detection
-# Exclude frontend UI assets from skewing core backend/AI repository stats
+# ============================================================
+# GitHub Linguist Language Configuration
+# Controls which files count toward the repository
+# language bar shown on the GitHub repository page.
+# ============================================================
 
-web/style.css linguist-documentation=true
-web/app.js linguist-detectable=true
-samples/*.cu linguist-language=C++
-samples/*/*.cu linguist-language=C++
+# ---- Language 1: C++ (ISO C++17) --------------------------
+cpp/tools/*.cpp           linguist-language=C++
+cpp/include/**/*.hpp      linguist-language=C++
+
+# ---- Language 2: AMD HIP C++ ------------------------------
+samples/**/*.hip          linguist-language=C++
+samples/**/*.hip          linguist-detectable=true
+
+# ---- Language 3: CMake ------------------------------------
+**/CMakeLists.txt         linguist-language=CMake
+**/CMakeLists.txt         linguist-detectable=true
+
+# ---- Language 4: Shell / Bash -----------------------------
+scripts/*.sh              linguist-language=Shell
+replay.sh                 linguist-language=Shell
+
+# ---- Language 5: Rust -------------------------------------
+cli/src/*.rs              linguist-language=Rust
+cli/src/*.rs              linguist-detectable=true
+
+# ---- Python Backend (core language) -----------------------
+app/**/*.py               linguist-language=Python
+server.py                 linguist-language=Python
+
+# ---- CUDA kernels (C++ GPU code) --------------------------
+samples/**/*.cu           linguist-language=C++
+
+# ---- Suppress web frontend from dominating the bar --------
+web/style.css             linguist-documentation=true
+web/app.js                linguist-documentation=true
+web/index.html            linguist-documentation=true

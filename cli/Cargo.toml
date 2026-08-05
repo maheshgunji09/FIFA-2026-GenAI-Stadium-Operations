@@ -1,0 +1,17 @@
+[package]
+name    = "rocm-devagent-cli"
+version = "0.1.0"
+edition = "2021"
+authors = ["Team Gunji"]
+description = "ROCm-DevAgent CLI — Fast Rust terminal client for CUDA-to-ROCm migration control"
+repository  = "https://github.com/maheshgunji09/FIFA-2026-GenAI-Stadium-Operations"
+license     = "MIT"
+readme      = "README.md"
+
+[[bin]]
+name = "rocm-agent"
+path = "src/main.rs"
+
+[dependencies]
+# No external crates — pure Rust standard library only
+# Keeps the binary lightweight and dependency-free for AMD cloud instances
