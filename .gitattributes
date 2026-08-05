@@ -1,0 +1,7 @@
+# Configure GitHub Linguist Language Detection
+# Exclude frontend UI assets from skewing core backend/AI repository stats
+
+web/style.css linguist-documentation=true
+web/app.js linguist-detectable=true
+samples/*.cu linguist-language=C++
+samples/*/*.cu linguist-language=C++
